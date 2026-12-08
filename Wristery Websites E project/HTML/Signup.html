@@ -916,39 +916,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
     renderCart();
 
-
-    // =====================================
-    // SIGNUP SIDEBAR ADJUSTMENT
-    // =====================================
-
     const signupMenu = document.getElementById("wristeryMenu");
 
-    if (signupMenu) {
+    signupMenu.addEventListener("show.bs.offcanvas", function () {
+        if (window.innerWidth > 768) {
+            document.body.classList.add("sidebar-open");
+        }
+    });
 
-        signupMenu.addEventListener("show.bs.offcanvas", function () {
+    signupMenu.addEventListener("hidden.bs.offcanvas", function () {
+        document.body.classList.remove("sidebar-open");
+    });
 
-            if (window.innerWidth > 768) {
-                document.body.classList.add("sidebar-open");
-            }
-
-        });
-
-        signupMenu.addEventListener("hidden.bs.offcanvas", function () {
-
+    window.addEventListener("resize", function () {
+        if (window.innerWidth <= 768) {
             document.body.classList.remove("sidebar-open");
-
-        });
-
-        window.addEventListener("resize", function () {
-
-            if (window.innerWidth <= 768) {
-                document.body.classList.remove("sidebar-open");
-            }
-
-        });
-
-    }
-
+        }
+    });
 });
 </script>
 

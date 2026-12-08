@@ -925,6 +925,17 @@ button {
     }
 }
 
+@media (min-width: 769px) {
+    body.sidebar-open .signup-page {
+        width: calc(100% - 320px);
+        margin-left: 320px;
+    }
+
+    .signup-page {
+        transition: width 0.3s ease, margin-left 0.3s ease;
+    }
+}
+
 @media (max-width: 650px) {
     .header-container {
         min-height: 75px;
@@ -1193,37 +1204,6 @@ input:focus-visible {
     transform: translateY(-12px) !important;
 }
 
-/* =====================================
-   SIGNUP PAGE - SIDEBAR ADJUSTMENT
-===================================== */
-
-@media (min-width: 769px) {
-
-    /* NAVBAR OPEN */
-
-    body.sidebar-open .signup-page,
-    body.sidebar-open .wristery-footer,
-    body.sidebar-open .search-panel {
-        width: calc(100% - 320px);
-        margin-left: 320px;
-        box-sizing: border-box;
-    }
-
-    body.sidebar-open .wristery-header {
-        width: calc(100% - 320px);
-        margin-left: 320px;
-    }
-
-    /* SMOOTH ADJUSTMENT */
-
-    .signup-page,
-    .wristery-footer,
-    .search-panel,
-    .wristery-header {
-        transition: width 0.3s ease, margin-left 0.3s ease;
-    }
-}
-
 /* REMOVE INPUT FOCUS BORDER */
 
 .input-group-custom:focus-within {
@@ -1253,26 +1233,6 @@ input:focus-visible {
     body {
         padding-top: 110px;
     }
-}
-
-/* =====================================
-   WRISTERY SIDEBAR OPEN FIX
-===================================== */
-
-@media (min-width: 769px) {
-
-    /* SIDEBAR OPEN HONE PAR HEADER SHIFT */
-    body.menu-open .wristery-header {
-        width: calc(100% - 320px);
-        margin-left: 320px;
-    }
-
-    /* ANNOUNCEMENT BAR APNI JAGAH RAHE */
-    body.menu-open .announcement-bar {
-        width: calc(100% - 320px);
-        margin-left: 320px;
-    }
-
 }
 
 /* SIDEBAR ANNOUNCEMENT SE UPAR RAHE */
